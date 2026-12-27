@@ -58,7 +58,8 @@ public class SimulacaoService {
         if (!fimContrato.isAfter(hoje)) {
             throw new RegraDeNegocioException("fimContrato", "O fim do contrato deve ser depois de hoje.");
         }
-        if (YearMonth.from(fimContrato).isAfter(YearMonth.from(hoje).plusMonths(PRAZO_MAXIMO_MESES))) {
+        // O mês atual também é cobrado, por isso o último mês aceito fica a 119 de distância.
+        if (YearMonth.from(fimContrato).isAfter(YearMonth.from(hoje).plusMonths(PRAZO_MAXIMO_MESES - 1))) {
             throw new RegraDeNegocioException("fimContrato",
                     "O prazo máximo é de %d meses.".formatted(PRAZO_MAXIMO_MESES));
         }

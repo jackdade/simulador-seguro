@@ -37,7 +37,7 @@ O sistema recusa a simulação quando:
 
 - o CPF não é válido;
 - a idade está fora da faixa do produto;
-- o contrato já acabou ou termina mais de 120 meses à frente.
+- o contrato já acabou ou o seguro cobriria mais de 120 meses.
 
 O mês atual e o mês do fim do contrato contam inteiros.
 

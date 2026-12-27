@@ -74,7 +74,7 @@ class ApiTest {
             "dataNascimento, 1960-03-15, 422",
             "dataNascimento, 2030-01-01, 422",
             "fimContrato, 2026-03-15, 422",
-            "fimContrato, 2036-04-01, 422"
+            "fimContrato, 2036-03-01, 422"
     })
     void recusaCampoForaDaRegra(String campo, String valor, int statusEsperado) throws Exception {
         simular(campo.equals("cpf") ? valor : CPF_VALIDO,
@@ -88,7 +88,7 @@ class ApiTest {
     }
 
     @ParameterizedTest(name = "nascimento {0}, fim {1}")
-    @CsvSource({"2008-03-15, 2028-02-28", "1960-03-16, 2028-02-28", "1990-05-10, 2036-03-31"})
+    @CsvSource({"2008-03-15, 2028-02-28", "1960-03-16, 2028-02-28", "1990-05-10, 2036-02-29"})
     void aceitaOsLimitesDeIdadeEPrazo(String nascimento, String fim) throws Exception {
         simular(CPF_VALIDO, nascimento, fim, "50000.00").andExpect(status().isCreated());
     }
