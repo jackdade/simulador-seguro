@@ -1,0 +1,116 @@
+:root {
+  --uva: #35193e;
+  --uva-media: #6c5a73;
+  --lilas: #efebf3;
+  --linha: #c9bfd0;
+  --mel: #f4b321;
+  --erro: #a8201a;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--uva);
+  background: var(--lilas);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, fieldset { margin: 0; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 650; }
+
+.topo, main { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+.topo { padding-top: 56px; padding-bottom: 40px; }
+.topo h1 {
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 6vw, 4.1rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.topo p { margin-top: 18px; max-width: 52ch; font-size: 1.1rem; color: var(--uva-media); }
+
+.simulador {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  background: #fff;
+  border-radius: 24px;
+  overflow: clip;
+}
+
+.formulario { padding: 40px; display: grid; gap: 32px; }
+fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+legend { padding: 0; margin-bottom: 14px; font-size: 1.2rem; font-weight: 650; }
+.campo { min-width: 0; }
+.largo, .dica { grid-column: 1 / -1; }
+label { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+
+input, select, button { font: inherit; color: inherit; }
+input, select {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid #8d7b95;
+  border-radius: 8px;
+  background: #fff;
+}
+input::placeholder { color: #75667c; }
+[aria-invalid='true'] { border-color: var(--erro); }
+.erro { margin-top: 6px; font-size: 0.9rem; line-height: 1.35; color: var(--erro); }
+.dica { font-size: 0.95rem; color: var(--uva-media); }
+.falha { padding: 14px 18px; border-radius: 8px; background: #fbe9e7; color: var(--erro); }
+main > .falha { margin-bottom: 20px; }
+
+button {
+  height: 58px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mel);
+  font-size: 1.1rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: #ffc440; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.65; cursor: wait; }
+:focus-visible { outline: 3px solid #8a3fb0; outline-offset: 2px; }
+
+.resultado { padding: 40px; background: var(--uva); color: #fff; }
+.fixo { position: sticky; top: 40px; display: flex; flex-direction: column; gap: 16px; }
+.resultado p { color: #ddd0e3; }
+.resultado .total {
+  color: #fff;
+  font-size: clamp(2.4rem, 4.6vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.prazo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px 0; margin: 16px 0; }
+.prazo span { width: 7px; height: 28px; border-radius: 4px; background: #75587f; }
+.prazo.preenchido span { background: var(--mel); animation: acender 0.25s both; animation-delay: calc(var(--i) * 10ms); }
+@keyframes acender { from { background: #75587f; transform: scaleY(0.5); } }
+
+.historico { padding: 64px 0 80px; }
+.historico > p { margin-top: 10px; color: var(--uva-media); }
+.rolagem { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; min-width: 820px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; font-size: 0.95rem; color: var(--uva-media); }
+th, td { padding: 14px 20px 14px 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+td small { display: block; font-size: 0.88rem; color: var(--uva-media); }
+.numero { text-align: right; white-space: nowrap; }
+.forte { font-weight: 650; }
+
+@media (max-width: 860px) {
+  .topo, main { padding-left: 18px; padding-right: 18px; }
+  .topo { padding-top: 36px; padding-bottom: 28px; }
+  .simulador { grid-template-columns: 1fr; border-radius: 18px; }
+  .formulario, .resultado { padding: 26px 20px; }
+}
+@media (max-width: 480px) {
+  fieldset { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prazo.preenchido span { animation: none; }
+}
